@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitboard • Binary playground</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10141b;color:#eff5ff;font:16px system-ui;margin:8vh auto;padding:0 5%;max-width:970px}
+header{display:flex;align-items:center;justify-content:space-between;color:#afffd4;letter-spacing:2px;font:bold 14px monospace}
+h1{font-size:clamp(32px,6vw,58px);letter-spacing:-2px;margin:56px 0 10px}
+p,small,label{color:#b2c1d3}
+#bits,.values,form{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:32px 0}
+#bits{grid-template-columns:repeat(8,1fr)}
+button,input,select,article{background:#1c2431;border:1px solid #395067;border-radius:12px;color:inherit;padding:14px;font:inherit;min-width:0}
+button,select{cursor:pointer}
+button:hover{border-color:#87f6bc}
+button[aria-pressed=true],form button{background:#98f9c7;color:#0c3726}
+#bits button{font:bold clamp(22px,4vw,38px) monospace;padding:20px 0}
+span{display:block;font:13px monospace;opacity:.75;margin-bottom:14px}
+output{display:block;font:bold clamp(16px,2.6vw,28px) monospace;margin-top:10px}
+#sum{font:18px/1.6 monospace;color:#98f9c7}
+input{grid-column:span 2}
+@media(max-width:670px){.values,form{grid-template-columns:1fr 1fr}#bits{gap:4px}#bits button{border-radius:6px}}
+</style>
+<header>◩ BITBOARD <button id="clear">Reset</button></header>
+<h1>Build a byte.</h1>
+<p>Toggle a bit to add or remove its place value.</p>
+<div id="bits"></div>
+<div id="sum" aria-live="polite"></div>
+<section class="values"></section>
+<label for="entry">Convert an unsigned number</label>
+<form>
+<input id="entry" required placeholder="Enter a value" autocomplete="off">
+<select aria-label="Input base"><option value="10">Decimal</option><option value="2">Binary</option><option value="8">Octal</option><option value="16">Hex</option></select>
+<button>Convert →</button>
+</form>
+<p role="alert"></p>
+<script src="app.js"></script>
+</html>
